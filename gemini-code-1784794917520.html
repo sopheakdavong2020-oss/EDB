@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>High School | Empowering Future Leaders</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #1e40af;
+      --accent: #d97706;
+      --bg-light: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --white: #ffffff;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+
+    /* Navigation */
+    header {
+      position: sticky; top: 0; background: var(--white);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05); z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem;
+    }
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+    nav ul { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+    nav a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--primary); }
+    .btn {
+      background: var(--primary); color: var(--white); border: none;
+      padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer;
+      font-weight: 600; text-decoration: none; transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: var(--white); text-align: center; padding: 5rem 1.5rem;
+    }
+    .hero h1 { font-size: 2.75rem; margin-bottom: 1rem; line-height: 1.2; }
+    .hero p { font-size: 1.15rem; max-width: 600px; margin: 0 auto 2rem; opacity: 0.9; }
+
+    /* Quick Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: -2.5rem auto 3rem; padding: 0 1.5rem; }
+    .stat-card { background: var(--white); padding: 1.5rem; border-radius: 8px; text-align: center; box-shadow: var(--shadow); }
+    .stat-card .num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .stat-card .label { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
+
+    /* Container */
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+    section { margin-bottom: 3.5rem; }
+    h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 1.5rem; text-align: center; }
+
+    /* Grid Layouts */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card { background: var(--white); padding: 1.5rem; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary); }
+    .card h3 { margin-bottom: 0.5rem; color: var(--text-dark); }
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Footer */
+    footer { background: var(--primary); color: var(--white); text-align: center; padding: 2rem 1.5rem; margin-top: 4rem; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: none; justify-content: center; align-items: center; z-index: 1000;
+    }
+    .modal { background: var(--white); width: 90%; max-width: 450px; padding: 2rem; border-radius: 10px; position: relative; }
+    .modal h3 { margin-bottom: 1rem; color: var(--primary); }
+    .modal input, .modal select, .modal textarea {
+      width: 100%; padding: 0.6rem; margin-bottom: 1rem;
+      border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;
+    }
+    .close-btn { position: absolute; top: 1rem; right: 1rem; border: none; background: none; font-size: 1.25rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">High School Academy</a>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#news">News</a></li>
+        <li><button class="btn" onclick="openModal()">Inquire Today</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Empowering Minds, Shaping Tomorrow</h1>
+    <p>A tradition of academic excellence, vibrant arts, competitive athletics, and inclusive community.</p>
+    <button class="btn" style="background: var(--accent);" onclick="openModal()">Schedule a Campus Tour</button>
+  </section>
+
+  <div class="stats">
+    <div class="stat-card"><div class="num">14:1</div><div class="label">Student-Teacher Ratio</div></div>
+    <div class="stat-card"><div class="num">98%</div><div class="label">College Acceptance</div></div>
+    <div class="stat-card"><div class="num">25+</div><div class="label">AP & Honors Courses</div></div>
+    <div class="stat-card"><div class="num">30+</div><div class="label">Student Clubs & Sports</div></div>
+  </div>
+
+  <main class="container">
+    <section id="academics">
+      <h2>Academic Pathways</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>STEM Excellence</h3>
+          <p>Advanced robotics, computer science, laboratory research, and competitive mathematics tracks.</p>
+        </div>
+        <div class="card">
+          <h3>Humanities & Leadership</h3>
+          <p>Comprehensive studies in literature, history, debate, model UN, and civic leadership.</p>
+        </div>
+        <div class="card">
+          <h3>Fine Arts & Performing</h3>
+          <p>State-of-the-art studio arts, digital media, instrumental ensembles, and theatrical productions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <h2>Latest Campus News</h2>
+      <div class="grid">
+        <div class="card" style="border-top-color: var(--accent);">
+          <small>Oct 12, 2026</small>
+          <h3>Robotics Team Wins Regional Title</h3>
+          <p>Our engineering squad brought home 1st place in autonomous navigation system design.</p>
+        </div>
+        <div class="card" style="border-top-color: var(--accent);">
+          <small>Oct 05, 2026</small>
+          <h3>Fall Open House Announced</h3>
+          <p>Prospective families are invited to join us on campus for tours and department showcases.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admissions Modal -->
+  <div class="modal-overlay" id="inquiryModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <h3>Inquire / Request Tour</h3>
+      <form onsubmit="handleInquiry(event)">
+        <input type="text" placeholder="Student Full Name" required />
+        <select required>
+          <option value="">Select Target Grade Level</option>
+          <option>Grade 9</option>
+          <option>Grade 10</option>
+          <option>Grade 11</option>
+          <option>Grade 12</option>
+        </select>
+        <input type="email" placeholder="Parent/Guardian Email" required />
+        <textarea rows="3" placeholder="Questions or preferred tour date..."></textarea>
+        <button type="submit" class="btn" style="width:100%;">Submit Request</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 High School Academy. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openModal() {
+      document.getElementById('inquiryModal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('inquiryModal').style.display = 'none';
+    }
+    function handleInquiry(e) {
+      e.preventDefault();
+      alert('Thank you for your interest! Our admissions team will reach out shortly.');
+      closeModal();
+    }
+  </script>
+</body>
+</html>
